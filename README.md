@@ -13,6 +13,7 @@ reales (paquetes, recordatorios, estadísticas), mitad tono irreverente
 | `/autispuntos +N` (o `-N`) | Da o quita Autispuntos a quien respondas (reply). Solo admins. |
 | `/autisranking` | Ranking de Autispuntos del grupo. |
 | `/ver_autispuntos` | Tus Autispuntos, o los de alguien si respondes su mensaje. |
+| `/duelo @a @b [puntos] [minutos]` | Encuesta 1v1: el más votado gana esos Autispuntos (1-20, 10-60 min). |
 | `/insultar @usuario` | Insulto random (con cariño). Acepta reply o mención; el reply tiene prioridad. |
 | `/halagar @usuario` | Halago random. Acepta reply o mención; el reply tiene prioridad. |
 | `/agregar_insulto frase` | Agrega un insulto al banco de frases del chat. Solo admins. |

@@ -6,6 +6,7 @@ from charts.application.bootstrap.container import ChartsContainer
 from common.infrastructure.configuration.settings import load_settings
 from common.infrastructure.output.postgres.pool import init_pool
 from confessions.application.bootstrap.container import ConfessionsContainer
+from duels.application.bootstrap.container import DuelsContainer
 from horoscope.application.bootstrap.container import HoroscopeContainer
 from news.application.bootstrap.container import NewsContainer
 from package_info.application.bootstrap.container import PackageInfoContainer
@@ -31,6 +32,7 @@ class ApplicationContainer(containers.DeclarativeContainer):
 
     news = providers.Container(NewsContainer, pool=db_pool)
     points = providers.Container(PointsContainer, pool=db_pool)
+    duels = providers.Container(DuelsContainer, pool=db_pool)
     confessions = providers.Container(ConfessionsContainer, pool=db_pool)
     banter = providers.Container(BanterContainer, pool=db_pool)
     polls = providers.Container(PollsContainer, pool=db_pool)
