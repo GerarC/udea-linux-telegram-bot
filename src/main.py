@@ -24,6 +24,7 @@ def main() -> None:
             "points.infrastructure.input.tg.msg_handler",
             "banter.infrastructure.input.tg.msg_handler",
             "activity.infrastructure.input.tg.msg_handler",
+            "charts.infrastructure.input.tg.msg_handler",
             "user_info.infrastructure.input.tg.msg_handler",
             "polls.infrastructure.input.tg.msg_handler",
             "horoscope.infrastructure.input.tg.msg_handler",

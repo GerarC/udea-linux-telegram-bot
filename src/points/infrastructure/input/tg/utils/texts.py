@@ -1,0 +1,5 @@
+REPLY_REQUIRED = "Responde (reply) al mensaje de la persona a quien le quieres dar Autispuntos."
+USAGE_TEXT = "Uso: responde al mensaje de la persona con /autispuntos +3 (o -3)."
+INVALID_AMOUNT = "La cantidad debe ser un número, ej: /autispuntos +3"
+ADMIN_ONLY = "Solo los admins pueden otorgar Autispuntos."
+NO_RANKING = "Todavía nadie tiene Autispuntos en este grupo."

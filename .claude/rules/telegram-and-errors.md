@@ -29,7 +29,7 @@ inesperada).
   `common/infrastructure/input/tg/admin_check.py`, el catch de
   `TelegramError` al verificar si el usuario es admin), o (b) la acción es
   una limpieza *best-effort* que no debe tumbar el resto del comando si falla
-  (ver `polls/infrastructure/input/tg/msg_handler.py`, el catch de
+  (ver `polls/infrastructure/input/tg/services/create_poll.py`, el catch de
   `TelegramError` al borrar el mensaje de `/encuesta` — requiere que el bot
   sea admin del grupo con permiso de borrar mensajes; si no lo es, la
   encuesta ya se creó bien y el comando no debe fallar por eso).

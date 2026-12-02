@@ -34,8 +34,11 @@ src/
     │   └── utils/constants.py                    # constantes de NEGOCIO hardcodeadas (regex, umbrales, etc.)
     └── infrastructure/
         ├── configuration/settings.py           # SOLO valores que vienen de variables de entorno
-        ├── input/<tecnología>/...                # adaptadores driving, agrupados por tecnología (tg/, http/, etc.)
-        │   └── <tecnología>/utils/constants.py       # constantes propias de ESE input (poco común)
+        ├── input/<tecnología>/                   # adaptadores driving, agrupados por tecnología (tg/, http/, etc.)
+        │   ├── msg_handler.py                     # SOLO entrypoints @inject: guards + delegación
+        │   ├── services/                          # lógica de cada comando/flujo
+        │   ├── utils/                             # texts.py (copy) + formatting.py (mensajes)
+        │   └── dtos/                              # dataclasses locales del input (si hacen falta)
         ├── output/<tecnología>/...                # adaptadores driven, agrupados por tecnología (postgres/, rss/, etc.)
         │   └── <tecnología>/utils/constants.py       # constantes propias de ESE adapter (URLs, TTLs, SQL — ver postgres.md)
         └── utils/constants.py                       # SOLO si una constante la usan varias tecnologías de la feature a la vez
@@ -73,7 +76,8 @@ toca un archivo de esa área (no consumen contexto el resto del tiempo):
 5. Registrar el container nuevo en `common/application/bootstrap/container.py`.
 6. Registrar los handlers de Telegram en `common/infrastructure/input/tg/bot.py`,
    y agregar los comandos nuevos a `BOT_COMMANDS`.
-7. Si agrega comandos o triggers nuevos, actualizar `common/infrastructure/input/tg/help_handler.py`.
+7. Si agrega comandos o triggers nuevos, actualizar el copy de `/help` en
+   `common/infrastructure/input/tg/utils/texts.py`.
 8. Actualizar `container.wire(modules=[...])` en `main.py` con el nuevo módulo de
    `infrastructure/input` si usa `@inject`/`Provide`.
 9. Si la feature guarda algo por usuario-en-grupo, su tabla lleva FK a
