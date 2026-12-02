@@ -17,6 +17,11 @@ Muestra el ranking de Autispuntos del grupo.
 Muestra cuántos Autispuntos tienes. Si respondes (reply) al mensaje de otra \
 persona, muestra los de ella en vez de los tuyos.
 
+⚔️ <b>/duelo @a @b [puntos] [minutos]</b> — <i>cualquiera</i>
+Abre una encuesta 1v1 para decidir quién es más autista. El que tenga más votos \
+al cerrar se lleva los Autispuntos indicados (1-20). Dura 10 minutos por defecto, \
+máximo 60. Ambos jugadores deben tener @usuario y haber escrito antes en el grupo.
+
 😈 <b>/insultar @usuario</b> — <i>cualquiera</i>
 Le manda un insulto random (con cariño) a quien menciones, o responde (reply) \
 al mensaje de la persona (el reply tiene prioridad si haces ambas cosas).

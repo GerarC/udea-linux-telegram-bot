@@ -1,5 +1,6 @@
 from dependency_injector import containers, providers
 
+from points.domain.usecase.points_award_usecase import PointsAwardUsecase
 from points.domain.usecase.points_group_stats_provider import PointsGroupStatsProvider
 from points.domain.usecase.points_usecase import PointsUsecase
 from points.domain.usecase.points_user_info_provider import PointsUserInfoProvider
@@ -42,6 +43,8 @@ class PointsContainer(containers.DeclarativeContainer):
         repository_port=repository_port,
         ranking_service=ranking_usecase,
     )
+
+    award_usecase = providers.Factory(PointsAwardUsecase, repository_port=repository_port)
 
     user_info_provider = providers.Factory(
         PointsUserInfoProvider,

@@ -20,6 +20,7 @@ from confessions.infrastructure.input.tg.msg_handler import (
     confesar_command,
     confesiones_command,
 )
+from duels.infrastructure.input.tg.msg_handler import duel_command
 from horoscope.infrastructure.input.tg.msg_handler import horoscopo_command
 from news.infrastructure.input.tg.msg_handler import on_message
 from package_info.infrastructure.input.tg.msg_handler import paquete_command
@@ -33,6 +34,7 @@ BOT_COMMANDS = [
     BotCommand("autispuntos", "Da o quita Autispuntos (reply, solo admins)"),
     BotCommand("autisranking", "Muestra el ranking de Autispuntos"),
     BotCommand("ver_autispuntos", "Muestra tus Autispuntos (o los de alguien, con reply)"),
+    BotCommand("duelo", "Duelo 1v1 con encuesta: /duelo @a @b puntos [minutos]"),
     BotCommand("insultar", "Insulta (con cariño) a un usuario"),
     BotCommand("halagar", "Le dice un halago a un usuario"),
     BotCommand("agregar_insulto", "Agrega un insulto al chat (solo admins)"),
@@ -81,6 +83,7 @@ def build_application(
     app.add_handler(CommandHandler("autispuntos", grant_points_command))
     app.add_handler(CommandHandler("autisranking", ranking_command))
     app.add_handler(CommandHandler("ver_autispuntos", my_points_command))
+    app.add_handler(CommandHandler("duelo", duel_command))
     app.add_handler(CommandHandler("insultar", insultar_command))
     app.add_handler(CommandHandler("halagar", halagar_command))
     app.add_handler(CommandHandler("agregar_insulto", agregar_insulto_command))
