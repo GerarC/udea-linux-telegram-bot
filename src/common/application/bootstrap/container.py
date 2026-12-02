@@ -2,6 +2,7 @@ from dependency_injector import containers, providers
 
 from activity.application.bootstrap.container import ActivityContainer
 from banter.application.bootstrap.container import BanterContainer
+from charts.application.bootstrap.container import ChartsContainer
 from common.infrastructure.configuration.settings import load_settings
 from common.infrastructure.output.postgres.pool import init_pool
 from confessions.application.bootstrap.container import ConfessionsContainer
@@ -46,6 +47,9 @@ class ApplicationContainer(containers.DeclarativeContainer):
     )
 
     activity = providers.Container(ActivityContainer, pool=db_pool, group_stats_providers=group_stats_providers)
+
+    # NOTE: charts is a read-only feature - it reads activity's tables but owns none.
+    charts = providers.Container(ChartsContainer, pool=db_pool)
 
     # NOTE: /gdb fans out to every feature's user_info_provider. A feature that
     # has per-user data to show just adds its own provider here - see

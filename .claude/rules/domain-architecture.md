@@ -29,10 +29,26 @@ paths:
    a secas. La clase que implementa el caso de uso termina en `_usecase`
    (`NewsUsecase`, `PointsUsecase`), no `_service_impl`.
 
-3. **`infrastructure/input` consume `domain/api` directamente.** No hay capa
-   `application/handler` ni `dto`/`mapper` intermedios — es un paso innecesario. La
-   capa `application` de cada feature es solo el **wiring de DI**
+3. **`infrastructure/input/tg` consume `domain/api` directamente.** No hay capa
+   `application/handler` ni mappers de dominio intermedios — es un paso
+   innecesario. La capa `application` de cada feature es solo el **wiring de DI**
    (`application/bootstrap/container.py`), nada más.
+
+   Dentro de `infrastructure/input/tg/` el estándar es:
+   - `msg_handler.py`: solo los entrypoints `@inject` — resuelven `Update`,
+     hacen los guards de `None` y delegan.
+   - `services/`: la orquestación de cada comando o flujo cohesivo (validar
+     argumentos, llamar al usecase, responder). No son casos de uso nuevos ni
+     reemplazan `domain/api`: siguen consumiendo `domain/api` directamente.
+   - `utils/`: `texts.py` para copy estático de usuario (en español) y
+     `formatting.py` para armar mensajes dinámicos.
+   - `dtos/`: dataclasses locales del input (ej. un target ya resuelto), solo
+     cuando reemplazan una tupla/diccionario; nunca entidades ni mappers de
+     dominio.
+
+   El objetivo es que `msg_handler.py` se lea como una tabla de comandos y que
+   cada comando tenga su lógica aislada, sin que el archivo crezca con helpers
+   de formato o textos.
 
 4. **`input/` y `output/` se organizan por tecnología**, no por archivo suelto:
    `output/postgres/`, `output/rss/`, `input/tg/`. Así si mañana cambias de RSS a

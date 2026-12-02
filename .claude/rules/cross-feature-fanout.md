@@ -27,7 +27,8 @@ en `common` — `common` es solo para lo transversal, no para dueños de feature
   sección se omite (se loguea) en vez de tumbar toda la respuesta — mismo
   criterio de "degradar en vez de fallar todo" que usa `RssFeedAdapter` con
   feeds individuales. `user_info/domain/api/user_info_service.py` y
-  `user_info/infrastructure/input/tg/msg_handler.py` completan la feature;
+  `user_info/infrastructure/input/tg/{msg_handler.py,services/gdb.py}` completan
+  la feature;
   no tiene `infrastructure/output/` propio porque no persiste nada, solo
   agrega lo que otras features ya calcularon.
 - Cada feature que tiene datos por usuario implementa su propio provider en
@@ -59,9 +60,10 @@ solo le APORTAN una línea extra, no lo reemplazan:
   lista vacía si no hay nada que mostrar). `common/domain/model/group_stat_line.py`
   define `GroupStatLine` (`label`, `value`, `mention: GroupStatMention | None`) —
   estructurado, NO texto plano, para que `domain/` nunca arme HTML: si la línea
-  etiqueta a alguien, el provider solo pasa `user_id`+`username` y el handler de
-  `activity` (`_format_extra_line`) lo renderiza como mención real con
-  `display_name_from_record`. Esos dos archivos son el contrato en `common`.
+  etiqueta a alguien, el provider solo pasa `user_id`+`username` y el formateo de
+  `activity` (`utils/formatting.py`, `_format_extra_line`) lo renderiza como
+  mención real con `display_name_from_record`. Esos dos archivos son el contrato
+  en `common`.
 - Cualquier feature que quiera aportar una línea (ej. `polls`, `points`)
   implementa este puerto en su propio `domain/usecase/`
   (`polls_group_stats_provider.py`, `points_group_stats_provider.py`),

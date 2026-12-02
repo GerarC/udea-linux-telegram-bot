@@ -1,29 +1,15 @@
-import html
-import logging
-
 from dependency_injector.wiring import Provide, inject
 from telegram import Update
-from telegram.constants import ParseMode
-from telegram.error import TelegramError
 from telegram.ext import ContextTypes
 
 from common.application.bootstrap.container import ApplicationContainer
-from common.infrastructure.input.tg.admin_check import requester_is_admin
 from confessions.domain.api.confession_deletion_service import ConfessionDeletionService
 from confessions.domain.api.confession_listing_service import ConfessionListingService
 from confessions.domain.api.confession_submission_service import ConfessionSubmissionService
 from confessions.domain.api.confession_title_service import ConfessionTitleService
-from confessions.domain.model.confession import Confession
-
-logger = logging.getLogger(__name__)
-
-USAGE_TEXT = "Uso: /confesar <texto> (entre 15 y 500 caracteres)."
-
-
-async def _format_confession(confession: Confession, title_service: ConfessionTitleService) -> str:
-    title = await title_service.get_random_title()
-    content = html.escape(confession.content)
-    return f'{title.emoji} <b>{title.title} #{confession.id}</b>\n\n"{content}"\n\n— {title.footer}'
+from confessions.infrastructure.input.tg.services.deletion import delete_confession
+from confessions.infrastructure.input.tg.services.listing import send_confessions
+from confessions.infrastructure.input.tg.services.submission import submit_confession
 
 
 @inject
@@ -40,34 +26,7 @@ async def confesar_command(
     if message is None or user is None:
         return
 
-    if not context.args:
-        await message.reply_text(USAGE_TEXT)
-        return
-
-    content = " ".join(context.args)
-
-    confession = await submission_service.submit_confession(
-        message.chat_id, user.id, user.username or "", user.full_name, content
-    )
-
-    logger.info(
-        "Confession submitted",
-        extra={"event": "confession_submitted", "chat_id": message.chat_id, "confession_id": confession.id},
-    )
-
-    formatted = await _format_confession(confession, title_service)
-    await context.bot.send_message(message.chat_id, formatted, parse_mode=ParseMode.HTML)
-
-    try:
-        await message.delete()
-    except TelegramError:
-        # NOTE: deleting the /confesar message needs the bot to be a group admin with
-        # delete rights - not fatal, but the confession stops being anonymous without it
-        # since the original message still shows the author's name.
-        logger.warning(
-            "Could not delete /confesar command message",
-            extra={"event": "confession_message_delete_failed", "chat_id": message.chat_id},
-        )
+    await submit_confession(context.bot, message, user, context.args or [], submission_service, title_service)
 
 
 @inject
@@ -81,15 +40,7 @@ async def confesiones_command(
     if message is None:
         return
 
-    confessions = await listing_service.list_confessions(message.chat_id)
-    if not confessions:
-        await message.reply_text("Todavía no hay confesiones en este grupo.")
-        return
-
-    logger.info("Confessions listed", extra={"event": "confessions_listed", "chat_id": message.chat_id})
-
-    formatted = [await _format_confession(confession, title_service) for confession in confessions]
-    await message.reply_html("\n\n".join(formatted))
+    await send_confessions(message, listing_service, title_service)
 
 
 @inject
@@ -103,30 +54,4 @@ async def borrar_confesion_command(
     if message is None or user is None:
         return
 
-    if not context.args:
-        await message.reply_text("Uso: /borrar_confesion <id>")
-        return
-
-    try:
-        confession_id = int(context.args[0])
-    except ValueError:
-        await message.reply_text("El id debe ser un número, ej: /borrar_confesion 142")
-        return
-
-    chat_id = message.chat_id
-
-    is_admin = await requester_is_admin(update, context, message)
-    if is_admin is None:
-        return
-
-    result = await deletion_service.delete_confession(chat_id, confession_id, is_admin)
-
-    if result is None:
-        await message.reply_text("Solo los admins pueden borrar confesiones.")
-        return
-
-    logger.info(
-        "Confession deleted",
-        extra={"event": "confession_deleted", "chat_id": chat_id, "confession_id": confession_id},
-    )
-    await message.reply_text(f"🗑️ Confesión #{confession_id} borrada.")
+    await delete_confession(update, context, message, context.args or [], deletion_service)

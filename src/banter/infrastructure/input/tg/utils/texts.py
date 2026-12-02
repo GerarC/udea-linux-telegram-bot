@@ -1,0 +1,8 @@
+INSULT_USAGE = "Usa: /insultar @usuario, o responde (reply) al mensaje de la persona."
+COMPLIMENT_USAGE = "Usa: /halagar @usuario, o responde (reply) al mensaje de la persona."
+ADD_INSULT_USAGE = "Uso: /agregar_insulto frase del insulto"
+ADD_COMPLIMENT_USAGE = "Uso: /agregar_halago frase del halago"
+ADMIN_ONLY_INSULT = "Solo los admins pueden agregar insultos."
+ADMIN_ONLY_COMPLIMENT = "Solo los admins pueden agregar halagos."
+INSULT_ADDED = "Insulto agregado."
+COMPLIMENT_ADDED = "Halago agregado."

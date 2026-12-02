@@ -14,10 +14,15 @@ reales (paquetes, recordatorios, estadísticas), mitad tono irreverente
 | `/autisranking` | Ranking de Autispuntos del grupo. |
 | `/ver_autispuntos` | Tus Autispuntos, o los de alguien si respondes su mensaje. |
 | `/insultar @usuario` | Insulto random (con cariño). Acepta reply o mención; el reply tiene prioridad. |
-| `/cumplido @usuario` | Cumplido random. Acepta reply o mención; el reply tiene prioridad. |
+| `/halagar @usuario` | Halago random. Acepta reply o mención; el reply tiene prioridad. |
+| `/agregar_insulto frase` | Agrega un insulto al banco de frases del chat. Solo admins. |
+| `/agregar_halago frase` | Agrega un halago al banco de frases del chat. Solo admins. |
 | `/paquete nombre` | Busca un paquete en los repositorios de Arch Linux y muestra su descripción. |
 | `/recordar mensaje en N min\|horas\|días` | Programa un recordatorio; sobrevive un reinicio del bot. |
 | `/mas_desocupados [mes\|total]` | Top 5 de quienes más mensajes envían. |
+| `/grafica actividad` | Mapa de calor de mensajes por día y hora (últimos 90 días). |
+| `/grafica top [mes\|total]` | Top 10 de quienes más mensajes envían; sin argumento muestra el mes y el histórico. |
+| `/actividad_grupo` | Gráfica de mensajes del grupo en los últimos 6 meses. |
 | `/gdb [@usuario]` | Debuguea tu existencia: tu información acumulada en el bot (o la de alguien, con reply o `@usuario`). |
 | `/stats_grupo` | Estadísticas del grupo: mensajes, hora pico, día más activo. |
 | `/encuesta pregunta \| opción1 \| opción2` | Crea una encuesta nativa de Telegram. |
@@ -36,6 +41,12 @@ por inyección de dependencias (`dependency-injector`). El detalle completo —
 estructura de carpetas, convenciones de cada capa, y por qué está organizado
 así — vive en [`.claude/CLAUDE.md`](.claude/CLAUDE.md) y las reglas en
 [`.claude/rules/`](.claude/rules/).
+
+Los handlers de Telegram siguen un estándar común dentro de
+`infrastructure/input/tg/`: `msg_handler.py` solo contiene los entrypoints con
+DI, la lógica de cada comando vive en `services/`, y los textos y el formateo
+en `utils/`. Los `dtos/` locales aparecen solo cuando hace falta una estructura
+propia del input (por ejemplo, un target ya resuelto).
 
 **Stack:**
 - [`python-telegram-bot`](https://github.com/python-telegram-bot/python-telegram-bot) (con `JobQueue` para recordatorios)

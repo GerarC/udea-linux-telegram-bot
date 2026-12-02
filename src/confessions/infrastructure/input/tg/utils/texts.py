@@ -1,0 +1,5 @@
+USAGE_TEXT = "Uso: /confesar <texto> (entre 15 y 500 caracteres)."
+NO_CONFESSIONS = "Todavía no hay confesiones en este grupo."
+DELETE_USAGE = "Uso: /borrar_confesion <id>"
+INVALID_ID = "El id debe ser un número, ej: /borrar_confesion 142"
+ADMIN_ONLY_DELETE = "Solo los admins pueden borrar confesiones."
