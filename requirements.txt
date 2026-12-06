@@ -4,5 +4,5 @@ dependency-injector==4.49.1
 python-dotenv==1.2.4
 asyncpg==0.32.0
 tzdata==2026.6
-httpx==0.28.1
+httpx==0.29.0
 matplotlib==3.11.2
